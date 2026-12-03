@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  --ink: #122443;
+  --muted: #52627b;
+  --border: #dde5f0;
+  --navy: #10254d;
+  --gold: #f5cb59;
+  --gap: 22px;
+  --padding: 20px;
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #f0f4fa; color: var(--ink); }
+h1, h2, p { margin: 0; }
+.shell { width: min(calc(100% - 64px), 1680px); margin-inline: auto; }
+.hero {
+  color: #fff;
+  background: linear-gradient(110deg, #0c1935, #122e5d);
+  border-bottom: 3px solid var(--gold);
+}
+.hero-content { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.eu-flag { display: block; width: 66px; height: 44px; border-radius: 4px; box-shadow: 0 0 0 1px #ffffff38; flex: none; }
+.hero h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); letter-spacing: -.04em; line-height: 1.1; }
+.hero-label { margin-top: 4px; font-size: .95rem; color: #e2ebff; }
+.hero-meta { text-align: right; color: #e2ebff; font-size: .9rem; }
+.hero-period { margin-top: 4px; color: var(--gold); font-weight: 650; }
+
+.dashboard-layout { display: grid; grid-template-columns: minmax(210px, 232px) minmax(0, 1fr); gap: var(--gap); align-items: start; padding-top: var(--gap); }
+.main { display: grid; gap: var(--gap); min-width: 0; }
+.section-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+.section-heading h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+.section-heading p, .panel-heading p, .kpi p, .empty, .footer, .filter-note { color: var(--muted); font-size: .875rem; }
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.kpi, .panel { min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: var(--padding); box-shadow: 0 4px 15px #142b5710; }
+.kpi { border-top: 3px solid var(--gold); }
+.kpi h2 { font-size: .875rem; font-weight: 650; color: var(--muted); }
+.kpi-value { margin: 3px 0; font-size: clamp(1.65rem, 2.8vw, 2.3rem); font-weight: 730; line-height: 1.12; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.kpi.positive { border-top-color: #008779; }
+.kpi.negative { border-top-color: #b74966; }
+.positive { color: #006e67; }
+.negative { color: #a23550; }
+
+.filters { display: grid; gap: 22px; position: relative; z-index: 1; }
+.filters .panel-heading { padding-bottom: 0; }
+.filter { min-width: 0; }
+.filter label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+.filter .dash-dropdown-trigger:has(.dash-dropdown-value-count) .dash-dropdown-value-item { display: none; }
+.year-filter { padding-bottom: 4px; }
+.filter-note { margin-top: 9px; }
+.trend-grid, .ranking-grid { display: grid; gap: var(--gap); min-width: 0; }
+.trend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ranking-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+.panel-heading { padding-bottom: 8px; }
+.panel-heading h2 { font-size: 1.17rem; letter-spacing: -.015em; }
+.panel-heading p { margin-top: 3px; }
+.chart { min-width: 0; width: 100%; }
+.trend-chart { min-height: 350px; }
+.table-wrap { margin-top: 8px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .6rem .45rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child { text-align: left; }
+thead { color: var(--navy); background: #f0f4fa; }
+td:last-child { font-weight: 700; }
+.footer { padding-bottom: 24px; }
+:focus-visible { outline: 2px solid #3158d5; outline-offset: 3px; }
+
+@media (max-width: 1150px) {
+  .shell { width: calc(100% - 44px); }
+  .dashboard-layout { grid-template-columns: minmax(190px, 210px) minmax(0, 1fr); }
+  .trend-grid, .ranking-grid { grid-template-columns: minmax(0, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  .dashboard-layout { grid-template-columns: minmax(0, 1fr); }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .panel-heading, .year-filter { grid-column: 1 / -1; }
+  .hero-content { flex-wrap: wrap; gap: 12px; }
+  .hero-meta { text-align: left; }
+}
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: minmax(0, 1fr); }
+}
